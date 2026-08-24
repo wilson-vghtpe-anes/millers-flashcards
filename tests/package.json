@@ -1,0 +1,11 @@
+{
+  "name": "millers-flashcards-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node ui.test.mjs && node pwa.test.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

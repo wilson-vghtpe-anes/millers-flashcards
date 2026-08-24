@@ -337,11 +337,46 @@
 
   /* ──────────────────────────── 雜項 UI ──────────────────────────── */
 
-  function toast(message) {
+  function toast(message, onClick) {
     el.toast.textContent = message;
     el.toast.hidden = false;
+    el.toast.classList.toggle("tappable", Boolean(onClick));
+    el.toast.onclick = onClick ?? null;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2600);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, onClick ? 12000 : 2600);
+  }
+
+  /* ──────────────────────────── 離線與更新 ──────────────────────────── */
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+
+    // 第一次安裝時 clients.claim() 也會觸發 controllerchange，那次不該重載頁面；
+    // 只有「本來就在用舊版、換成新版」才需要重新整理。
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      location.reload();
+    });
+
+    navigator.serviceWorker.register("sw.js").then((registration) => {
+      const offerUpdate = (worker) => {
+        // 只有本來就已經在用快取版本的人才需要提示；第一次安裝不用吵他
+        if (worker.state !== "installed" || !navigator.serviceWorker.controller) return;
+        toast("有新版題庫，點這裡更新", () => {
+          el.toast.hidden = true;
+          worker.postMessage("skipWaiting");
+        });
+      };
+
+      if (registration.waiting) offerUpdate(registration.waiting);
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        worker?.addEventListener("statechange", () => offerUpdate(worker));
+      });
+    }).catch(() => {/* 離線功能失敗不影響正常使用 */});
   }
 
   function openLightbox(src) {
@@ -432,6 +467,7 @@
 
   applyTheme();
   wireEvents();
+  registerServiceWorker();
 
   loadData().then((data) => {
     indexData(data);

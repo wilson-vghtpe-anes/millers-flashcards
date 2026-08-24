@@ -33,6 +33,18 @@
 
 執行 `更新題庫.bat` 時，任何被跳過的頁面或可能的答案外洩都會列在「提醒」裡。
 
+## 裝到手機上
+
+用手機瀏覽器開網站，然後：
+
+- **iPhone / iPad（Safari）**：分享鈕 → 「加入主畫面」
+- **Android（Chrome）**：右上角選單 → 「安裝應用程式」／「加到主畫面」
+
+裝好之後就跟一般 app 一樣：主畫面有自己的圖示、點開是全螢幕（沒有網址列）、
+而且**題目與圖片全部存在手機裡，沒有網路也能練**。
+
+題庫更新後再打開時，畫面下方會跳出「有新版題庫，點這裡更新」，點一下就換成最新的。
+
 ## 練習畫面能做什麼
 
 - **三種出題順序**：隨機、依投影片順序、加強弱點（只挑不熟的）
@@ -44,13 +56,20 @@
 ## 技術細節
 
 ```
-build.py              從 PPTX 抽題，產生 docs/data/cards.json 與圖片
+build.py              從 PPTX 抽題，產生題庫、圖片與 service worker
+make_icons.py         由 icon.svg 產生 app 圖示各尺寸（改了圖才需要跑）
+icon.svg              app 圖示原稿
+sw.template.js        離線快取的樣板，build.py 會填入版本號與檔案清單
 update.ps1            重建 / 預覽 / 部署，三個 .bat 都是叫它
 flashcard_database/   題庫來源（.pptx）
 docs/                 靜態網站本體，GitHub Pages 直接吃這個資料夾
   index.html app.js style.css
+  manifest.webmanifest  「加到主畫面」用的設定
+  sw.js               離線快取（自動產生，不要手改）
   data/cards.json     題庫（同時輸出 cards.js，讓 file:// 直接開也能用）
   assets/img/         從簡報抽出的圖片，以內容雜湊命名、自動去重
+  assets/icons/       app 圖示
+tests/                真瀏覽器測試（選用）
 ```
 
 需求：Python 3 加上 `python-pptx` 與 `Pillow`。
@@ -58,6 +77,19 @@ docs/                 靜態網站本體，GitHub Pages 直接吃這個資料夾
 ```powershell
 pip install python-pptx Pillow
 ```
+
+### 測試（選用）
+
+改過 `docs/` 裡的程式碼後，可以跑一輪自動測試確認沒弄壞東西。
+需要 Node.js 與 Chrome／Edge：
+
+```powershell
+本機預覽.bat                      # 另開一個視窗讓網站跑在 localhost:8000
+cd tests; npm install; npm test -- http://localhost:8000/
+```
+
+`ui.test.mjs` 測操作流程與版面，`pwa.test.mjs` 測「加到主畫面」與離線功能
+（會真的把網路關掉再試一次）。
 
 圖片以內容雜湊命名，所以重複貼同一張圖只會存一份；題庫裡不再用到的舊圖會在重建時自動刪除。
 

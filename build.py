@@ -251,6 +251,37 @@ def build_deck(pptx_path: Path, used_images: set[str], warnings: list[str]) -> d
     }
 
 
+def write_service_worker(used_images: set[str]) -> str:
+    """依目前所有靜態檔算出版本號，產生離線用的 service worker。
+
+    版本號是全部檔案內容的雜湊，所以改題庫或改程式碼都會讓瀏覽器換新快取。
+    """
+    template = ROOT / "sw.template.js"
+    if not template.is_file():
+        return ""
+
+    shell = ["index.html", "app.js", "style.css", "manifest.webmanifest",
+             "data/cards.js", "data/cards.json",
+             "assets/icons/icon-192.png", "assets/icons/icon-512.png",
+             "assets/icons/icon-maskable-512.png", "assets/icons/apple-touch-icon.png"]
+    assets = ["./"] + [f"./{rel}" for rel in shell
+                       if (WEB_DIR / rel).is_file()]
+    assets += [f"./assets/img/{name}" for name in sorted(used_images)]
+
+    digest = hashlib.sha1()
+    for rel in assets[1:]:
+        path = WEB_DIR / rel[2:]
+        digest.update(rel.encode("utf-8"))
+        digest.update(path.read_bytes())
+    version = digest.hexdigest()[:12]
+
+    source = (template.read_text(encoding="utf-8")
+              .replace("__VERSION__", version)
+              .replace("__ASSETS__", json.dumps(assets, ensure_ascii=False, indent=2)))
+    (WEB_DIR / "sw.js").write_text(source, encoding="utf-8")
+    return version
+
+
 def prune_unused_images(used: set[str]) -> int:
     removed = 0
     for path in IMG_DIR.glob("*"):
@@ -308,11 +339,14 @@ def main() -> int:
     )
 
     removed = prune_unused_images(used_images)
+    version = write_service_worker(used_images)
     total_cards = sum(len(d["cards"]) for d in decks)
 
     print()
     print(f"完成：{len(decks)} 個類型、{total_cards} 張卡、{len(used_images)} 張圖片"
           + (f"（清掉 {removed} 張沒用到的舊圖）" if removed else ""))
+    if version:
+        print(f"離線快取版本：{version}")
     if warnings:
         print("\n提醒：")
         for line in warnings:
