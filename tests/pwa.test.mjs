@@ -57,7 +57,16 @@ await check("iOS 需要的 apple-touch-icon 與全螢幕標記都在", async () 
 await check("service worker 註冊成功並啟用", async () => {
   const state = await page.evaluate(async () => {
     const reg = await navigator.serviceWorker.ready;
-    return { scope: reg.scope, active: reg.active?.state };
+    const worker = reg.active;
+    // ready 解析時 worker 可能還在 activating，等它真的 activated 再看
+    if (worker && worker.state !== "activated") {
+      await new Promise((resolve) => {
+        const done = () => { if (worker.state === "activated") resolve(); };
+        worker.addEventListener("statechange", done);
+        setTimeout(resolve, 5000);
+      });
+    }
+    return { scope: reg.scope, active: worker?.state };
   });
   assert.equal(state.active, "activated", `worker 狀態是 ${state.active}`);
   assert.ok(state.scope.endsWith("/"), `scope 不對：${state.scope}`);

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-08-24T08:52:29+08:00",
+ "generatedAt": "2026-08-24T08:54:06+08:00",
  "decks": [
   {
    "id": "hemodynamic-monitor",
@@ -68,7 +68,7 @@
     },
     {
      "answer": "Cardiac tamponade",
-     "answerDetail": "Pulsus paradoxus (exaggerated decrease in systolic blood pressure during spontaneous\ninspiration)",
+     "answerDetail": "Pulsus paradoxus (exaggerated decrease in systolic blood pressure during spontaneous inspiration)",
      "images": [
       {
        "src": "assets/img/997c8081fbcfc251.png",

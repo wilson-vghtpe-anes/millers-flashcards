@@ -1,6 +1,6 @@
 /* 這是樣板。build.py 會填入版本號與離線檔案清單，輸出成 docs/sw.js。
    不要直接改 docs/sw.js，下次重建就會被蓋掉；要改請改這個檔。 */
-const VERSION = "d8dd84758f48";
+const VERSION = "3e30b63ec86f";
 const CACHE = `millers-flashcard-${VERSION}`;
 const ASSETS = [
   "./",

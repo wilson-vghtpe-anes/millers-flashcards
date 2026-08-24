@@ -52,6 +52,22 @@ def clean_text(raw: str) -> str:
     return "\n".join(ln for ln in lines if ln).strip()
 
 
+def join_wrapped_lines(lines: list[str]) -> list[str]:
+    """把在括號中間被硬換行切斷的句子接回去。
+
+    投影片為了排版常在一句話中間按 Shift+Enter，例如
+    「Pulsus paradoxus (exaggerated decrease ... during spontaneous」＋「inspiration)」。
+    只在括號還沒關上時才合併，避免把本來就該分行的條列黏在一起。
+    """
+    merged: list[str] = []
+    for line in lines:
+        if merged and merged[-1].count("(") > merged[-1].count(")"):
+            merged[-1] = f"{merged[-1]} {line}"
+        else:
+            merged.append(line)
+    return merged
+
+
 def slugify(name: str) -> str:
     """檔名轉成安全的 id；中文等非 ASCII 檔名改用雜湊後綴以確保網址穩定。"""
     ascii_part = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
@@ -205,7 +221,7 @@ def extract_slide(slide, used_images: set[str], warnings: list[str], where: str)
     if slide.has_notes_slide:
         note = clean_text(slide.notes_slide.notes_text_frame.text)
 
-    answer_lines = answer.split("\n")
+    answer_lines = join_wrapped_lines(answer.split("\n"))
     return {
         "answer": answer_lines[0],
         "answerDetail": "\n".join(answer_lines[1:]).strip(),
