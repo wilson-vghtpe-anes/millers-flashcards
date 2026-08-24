@@ -1,5 +1,7 @@
 # Miller's 閃卡
 
+**網站：<https://wilson-vghtpe-anes.github.io/millers-flashcards/>**
+
 把簡報變成線上閃卡。`flashcard_database/` 裡的每個 `.pptx` 就是一個題目類型，
 每一頁投影片變成一張卡：**投影片標題 = 答案，圖片／內容 = 題目**。
 
@@ -58,3 +60,8 @@ pip install python-pptx Pillow
 ```
 
 圖片以內容雜湊命名，所以重複貼同一張圖只會存一份；題庫裡不再用到的舊圖會在重建時自動刪除。
+
+### 原始簡報不在 repo 裡
+
+`flashcard_database/` 被列在 `.gitignore`，原始 `.pptx` 只留在這台電腦上，不會上傳到公開的 repo。
+換電腦時記得把這個資料夾一起帶過去，否則沒辦法重新抽題（網站本身照常運作，因為圖片已經在 `docs/` 裡了）。

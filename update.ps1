@@ -1,4 +1,4 @@
-# 重新從 flashcard_database\*.pptx 產生閃卡題庫。
+﻿# 重新從 flashcard_database\*.pptx 產生閃卡題庫。
 #   .\update.ps1            只重建題庫
 #   .\update.ps1 -Preview   重建後開瀏覽器預覽（本機）
 #   .\update.ps1 -Deploy    重建後推上 GitHub Pages
