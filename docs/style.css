@@ -34,6 +34,11 @@
 
 * { box-sizing: border-box; }
 
+/* 底下有不少元件自己設了 display（.lightbox 是 grid、.rating 是 grid、按鈕是
+   inline-flex…），那會蓋掉瀏覽器給 [hidden] 的 display:none，害元素藏不起來。
+   這條規則讓 hidden 屬性在任何情況下都說了算。 */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);

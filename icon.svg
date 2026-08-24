@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Miller's 閃卡 — 一疊閃卡，正面是動脈壓波形 -->
+  <defs>
+    <clipPath id="shadeRight"><rect x="256" y="0" width="256" height="512"/></clipPath>
+    <clipPath id="clipFront"><rect x="0" y="150" width="512" height="330" rx="42"/></clipPath>
+  </defs>
+
+  <!-- 後面那張卡（斜放，露出一角） -->
+  <g transform="rotate(-8 256 206)">
+    <rect x="56" y="56" width="400" height="300" rx="36" fill="#3E436D"/>
+    <g clip-path="url(#shadeRight)">
+      <rect x="56" y="56" width="400" height="300" rx="36" fill="#343A5B"/>
+    </g>
+  </g>
+
+  <!-- 前面那張卡 -->
+  <rect x="0" y="150" width="512" height="330" rx="42" fill="#F0F3F5"/>
+  <g clip-path="url(#shadeRight)">
+    <rect x="0" y="150" width="512" height="330" rx="42" fill="#D5DCE1"/>
+  </g>
+
+  <!-- 動脈壓波形 -->
+  <g clip-path="url(#clipFront)" fill="none" stroke-width="22"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 396 L66 396 L96 252 Q110 240,124 276 L142 326 Q152 340,164 322 Q178 310,190 352 L212 396 L242 396 L272 252 Q286 240,300 276 L318 326 Q328 340,340 322 Q354 310,366 352 L388 396 L418 396 L472 396" stroke="#FF4D55"/>
+    <g clip-path="url(#shadeRight)">
+      <path d="M40 396 L66 396 L96 252 Q110 240,124 276 L142 326 Q152 340,164 322 Q178 310,190 352 L212 396 L242 396 L272 252 Q286 240,300 276 L318 326 Q328 340,340 322 Q354 310,366 352 L388 396 L418 396 L472 396" stroke="#E73844"/>
+    </g>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 window.FLASHCARD_DATA = {
- "generatedAt": "2026-08-24T08:25:09+08:00",
+ "generatedAt": "2026-08-24T08:42:37+08:00",
  "decks": [
   {
    "id": "hemodynamic-monitor",
@@ -185,6 +185,51 @@ window.FLASHCARD_DATA = {
      "note": "",
      "id": "hemodynamic-monitor#12",
      "slide": 12
+    },
+    {
+     "answer": "RV pressure",
+     "answerDetail": "increases during diastole",
+     "images": [
+      {
+       "src": "assets/img/bd1c081c9e6c941d.png",
+       "w": 316,
+       "h": 255
+      }
+     ],
+     "prompt": "",
+     "note": "",
+     "id": "hemodynamic-monitor#13",
+     "slide": 13
+    },
+    {
+     "answer": "PA pressure",
+     "answerDetail": "decreases during diastole",
+     "images": [
+      {
+       "src": "assets/img/bddd9e743dad46a1.png",
+       "w": 309,
+       "h": 258
+      }
+     ],
+     "prompt": "",
+     "note": "",
+     "id": "hemodynamic-monitor#14",
+     "slide": 14
+    },
+    {
+     "answer": "PCWP",
+     "answerDetail": "mimics RA pressure with delayed waveform",
+     "images": [
+      {
+       "src": "assets/img/15281996c02d8792.png",
+       "w": 310,
+       "h": 264
+      }
+     ],
+     "prompt": "",
+     "note": "",
+     "id": "hemodynamic-monitor#15",
+     "slide": 15
     }
    ]
   }
