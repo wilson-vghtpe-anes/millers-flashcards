@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+~$*.pptx
+
+# 題庫來源不上傳（圖片已抽進 docs/，網站照常運作）
+flashcard_database/

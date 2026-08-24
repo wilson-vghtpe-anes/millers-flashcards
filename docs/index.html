@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1720">
+<title>Miller's 閃卡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>">
+<script>
+  /* 在畫面繪製前就決定深淺色，避免載入時閃一下白底 */
+  try {
+    const saved = JSON.parse(localStorage.getItem("millers-flashcard/prefs/v1") || "{}");
+    const theme = saved.theme && saved.theme !== "auto"
+      ? saved.theme
+      : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+  } catch { document.documentElement.dataset.theme = "light"; }
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="backBtn" hidden aria-label="回到題庫列表">←</button>
+  <div class="topbar-title">
+    <span id="topbarTitle">Miller's 閃卡</span>
+    <span class="topbar-sub" id="topbarSub"></span>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
+</header>
+
+<!-- ───────────────────────── 題庫列表 ───────────────────────── -->
+<main id="homeView" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <h1>題庫</h1>
+      <p class="muted" id="homeSummary"></p>
+    </section>
+    <div class="deck-grid" id="deckGrid"></div>
+    <p class="muted footnote" id="buildStamp"></p>
+  </div>
+</main>
+
+<!-- ───────────────────────── 練習畫面 ───────────────────────── -->
+<main id="studyView" class="view" hidden>
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="wrap study-wrap">
+    <div class="study-meta">
+      <span id="studyCounter" class="counter"></span>
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="出題順序">
+        <button data-mode="random">隨機</button>
+        <button data-mode="ordered">依序</button>
+        <button data-mode="weak">加強弱點</button>
+      </div>
+    </div>
+
+    <article class="card" id="card">
+      <div class="card-face question">
+        <div class="card-images" id="cardImages"></div>
+        <p class="card-prompt" id="cardPrompt" hidden></p>
+      </div>
+
+      <div class="card-face answer" id="answerFace" hidden>
+        <div class="answer-label">答案</div>
+        <h2 class="answer-title" id="answerTitle"></h2>
+        <ul class="answer-detail" id="answerDetail" hidden></ul>
+        <p class="answer-note" id="answerNote" hidden></p>
+      </div>
+    </article>
+
+    <div class="controls">
+      <button class="primary big" id="revealBtn">顯示答案<kbd>空白鍵</kbd></button>
+
+      <div class="rating" id="ratingRow" hidden>
+        <button data-rating="0" class="rate rate-again">不熟<kbd>1</kbd></button>
+        <button data-rating="1" class="rate rate-ok">普通<kbd>2</kbd></button>
+        <button data-rating="2" class="rate rate-good">熟<kbd>3</kbd></button>
+      </div>
+
+      <div class="secondary-row">
+        <button class="ghost" id="prevBtn">← 上一張</button>
+        <button class="ghost" id="skipBtn">跳過 →</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ───────────────────────── 完成畫面 ───────────────────────── -->
+<main id="doneView" class="view" hidden>
+  <div class="wrap done">
+    <div class="done-mark">✓</div>
+    <h1>這一輪完成了</h1>
+    <p class="muted" id="doneSummary"></p>
+    <div class="done-actions">
+      <button class="primary" id="againBtn">再練一輪</button>
+      <button class="ghost" id="weakBtn">只練不熟的</button>
+      <button class="ghost" id="homeBtn">回到題庫</button>
+    </div>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightboxImg" alt="放大檢視">
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data/cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
